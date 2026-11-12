@@ -377,6 +377,7 @@ function renderQuote(q) {
     infoCell('Event Time', q.eventTime) +
     infoCell('Guests', q.numberOfGuests ? q.numberOfGuests + ' people' : '') +
     infoCell('Service Type', q.cateringType) +
+    (VIEW === 'owner' && q.budget ? infoCell('Customer Budget', fmt(q.budget)) : '') +
     (q.serviceTime ? infoCell(
   q.cateringType === 'Pick Up' ? 'Pickup Time' :
   q.cateringType === 'Delivery' ? 'Delivery Time' :
