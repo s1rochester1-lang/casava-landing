@@ -17,7 +17,7 @@ for (const page of pages) {
   }
 }
 
-for (const stylesheet of ["assets/css/site.css", "assets/css/products.css"]) {
+for (const stylesheet of ["assets/css/site.css", "assets/css/products.css", "assets/css/onboard.css"]) {
   const source = fs.readFileSync(path.join(root, stylesheet), "utf8");
   for (const match of source.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
     const reference = match[1];
