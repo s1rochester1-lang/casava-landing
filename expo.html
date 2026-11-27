@@ -1,167 +1,20 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Expo, your business, at a glance</title>
-<meta name="description" content="Real-time catering analytics from a secure link. No login. No app to install, revenue, active orders, and bookings whenever you want them.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Casava">
-<meta property="og:title" content="Expo, your business, at a glance">
-<meta property="og:description" content="Real-time catering analytics from a secure link. No login. No app to install, revenue, active orders, and bookings whenever you want them.">
-<meta property="og:url" content="https://casava.ai/expo">
-<meta name="twitter:card" content="summary">
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800;900&display=swap" rel="stylesheet">
-<style>
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{background:#000;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  ::selection{background:rgba(245,100,27,.3)}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-  summary{list-style:none}
-  summary::-webkit-details-marker{display:none}
-  [data-mobile-menu]{display:none}
-  @media (max-width:880px){
-    [data-nav-links]{display:none !important;}
-    [data-mobile-menu]{display:block !important;}
-    [data-metrics]{grid-template-columns:1fr 1fr !important;}
-    [data-dash]{grid-template-columns:1fr !important;}
-  }
-  @media (max-width:600px){
-    [data-metrics]{grid-template-columns:1fr !important;}
-  }
-</style>
-</helmet>
-
-<template id="__bundler_thumbnail" data-bg-color="#000000">
-  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1200" height="800" fill="#000000"/>
-    <text x="600" y="400" font-family="Manrope, sans-serif" font-size="90" font-weight="900" fill="#9FE1CB" text-anchor="middle" dominant-baseline="central">Expo</text>
-  </svg>
-</template>
-
-<main data-screen-label="Expo Product" style="--orange:#F5641B;--green-mid:#9FE1CB;--ink:#000;--panel:#121212;--panel2:#181818;--stroke:rgba(255,255,255,.1);--text:#f4f2ef;--muted:#9a978f;font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--ink);overflow-x:hidden">
-
-  <!-- NAV -->
-  <nav style="background:#000;border-bottom:1px solid var(--stroke);padding:0 clamp(20px,4vw,48px);height:68px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:200">
-    <a href="/" style="font-family:'Manrope',sans-serif;font-size:23px;font-weight:900;color:#fff;letter-spacing:-.5px;text-decoration:none">casava<span style="color:#fff">.</span>a<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;transform:translateX(-50%);top:0.17em;width:0.15em;height:0.15em;border-radius:50%;background:var(--orange)"></span></span></a>
-    <div style="display:flex;align-items:center;gap:clamp(14px,3vw,30px)">
-      <div style="display:flex;align-items:center;gap:clamp(14px,3vw,30px)" data-nav-links>
-        <a href="/#how" style="font-size:14px;font-weight:500;color:var(--muted);text-decoration:none" style-hover="color:#fff">How it works</a>
-        <a href="/casava" style="font-size:14px;font-weight:500;color:var(--muted);text-decoration:none" style-hover="color:#fff">Casava</a>
-        <a href="/zara" style="font-size:14px;font-weight:500;color:var(--muted);text-decoration:none" style-hover="color:#fff">Zara</a>
-        <a href="/pricing" style="font-size:14px;font-weight:500;color:var(--muted);text-decoration:none" style-hover="color:#fff">Pricing</a>
-        <a href="/faq" style="font-size:14px;font-weight:500;color:var(--muted);text-decoration:none" style-hover="color:#fff">FAQ</a>
-      </div>
-      <a href="https://casava.ai/onboard.html" style="background:var(--orange);color:#fff;padding:10px 22px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap" style-hover="filter:brightness(1.1)">Start free trial</a>
-      <details data-mobile-menu style="display:none;position:relative">
-        <summary style="cursor:pointer;padding:6px;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg></summary>
-        <div style="position:absolute;top:calc(100% + 12px);right:0;background:var(--panel2);border:1px solid var(--stroke);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.55);padding:8px;display:flex;flex-direction:column;gap:2px;min-width:190px;z-index:250">
-          <a href="/#how" style="font-size:14.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:11px 14px;border-radius:9px" style-hover="background:rgba(255,255,255,.06);color:#fff">How it works</a>
-          <a href="/casava" style="font-size:14.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:11px 14px;border-radius:9px" style-hover="background:rgba(255,255,255,.06);color:#fff">Casava</a>
-          <a href="/zara" style="font-size:14.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:11px 14px;border-radius:9px" style-hover="background:rgba(255,255,255,.06);color:#fff">Zara</a>
-          <a href="/pricing" style="font-size:14.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:11px 14px;border-radius:9px" style-hover="background:rgba(255,255,255,.06);color:#fff">Pricing</a>
-          <a href="/faq" style="font-size:14.5px;font-weight:600;color:var(--muted);text-decoration:none;padding:11px 14px;border-radius:9px" style-hover="background:rgba(255,255,255,.06);color:#fff">FAQ</a>
-        </div>
-      </details>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <header style="padding:clamp(60px,8vw,96px) clamp(20px,4vw,48px) clamp(48px,6vw,64px);text-align:center">
-    <div style="max-width:680px;margin:0 auto">
-      <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-mid);margin-bottom:16px">Expo</div>
-      <h1 style="font-family:'Manrope',sans-serif;font-size:clamp(38px,5.5vw,58px);font-weight:900;line-height:1.05;letter-spacing:-1px;margin:0 0 18px;color:#fff">Your business, at a glance.</h1>
-      <p style="font-size:18px;color:var(--muted);line-height:1.6;margin:0">Real-time catering analytics from a secure link. No login. No app to install.</p>
-    </div>
-  </header>
-
-  <!-- DASHBOARD PREVIEW -->
-  <section style="padding:0 clamp(20px,4vw,48px) clamp(56px,7vw,84px);display:flex;justify-content:center">
-    <img src="expo-dashboard-phone.png" alt="Expo dashboard shown on a phone, total revenue, category breakdown, and recent orders" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto">
-  </section>
-
-  <!-- KEY METRICS -->
-  <section style="padding:0 clamp(20px,4vw,48px) clamp(56px,7vw,84px)">
-    <div style="max-width:1180px;margin:0 auto">
-      <div style="text-align:center;margin-bottom:36px">
-        <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:10px">Key metrics</div>
-        <h2 style="font-family:'Manrope',sans-serif;font-size:clamp(26px,3.6vw,38px);font-weight:900;line-height:1.1;letter-spacing:-.5px;margin:0;color:#fff">Four numbers that matter.</h2>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px" data-metrics>
-        <div style="background:var(--panel);border:1px solid var(--stroke);border-radius:16px;padding:22px">
-          <div style="font-family:'Manrope',sans-serif;font-size:26px;font-weight:900;color:#fff;margin-bottom:6px">$9.8k</div>
-          <div style="font-size:13px;font-weight:700;color:var(--green-mid);margin-bottom:8px">Total Revenue</div>
-          <div style="font-size:12.5px;color:var(--muted);line-height:1.5">Booked and paid, this period.</div>
-        </div>
-        <div style="background:var(--panel);border:1px solid var(--stroke);border-radius:16px;padding:22px">
-          <div style="font-family:'Manrope',sans-serif;font-size:26px;font-weight:900;color:#fff;margin-bottom:6px">14</div>
-          <div style="font-size:13px;font-weight:700;color:var(--green-mid);margin-bottom:8px">Active Orders</div>
-          <div style="font-size:12.5px;color:var(--muted);line-height:1.5">Confirmed events not yet delivered.</div>
-        </div>
-        <div style="background:var(--panel);border:1px solid var(--stroke);border-radius:16px;padding:22px">
-          <div style="font-family:'Manrope',sans-serif;font-size:26px;font-weight:900;color:var(--orange);margin-bottom:6px">$1.7k</div>
-          <div style="font-size:13px;font-weight:700;color:var(--orange);margin-bottom:8px">$ In Queue</div>
-          <div style="font-size:12.5px;color:var(--muted);line-height:1.5">Quotes sent, awaiting approval.</div>
-        </div>
-        <div style="background:var(--panel);border:1px solid var(--stroke);border-radius:16px;padding:22px">
-          <div style="font-family:'Manrope',sans-serif;font-size:26px;font-weight:900;color:#fff;margin-bottom:6px">6</div>
-          <div style="font-size:13px;font-weight:700;color:var(--green-mid);margin-bottom:8px">Recent Bookings</div>
-          <div style="font-size:12.5px;color:var(--muted);line-height:1.5">Confirmed in the last 7 days.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ACCESS MODEL -->
-  <section style="border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke);padding:clamp(52px,7vw,76px) clamp(20px,4vw,48px)">
-    <div style="max-width:700px;margin:0 auto;text-align:center">
-      <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green-mid);margin-bottom:14px">Access</div>
-      <h2 style="font-family:'Manrope',sans-serif;font-size:clamp(24px,3.2vw,32px);font-weight:900;line-height:1.2;letter-spacing:-.4px;margin:0 0 14px;color:#fff">No login. No app. Just your secure dashboard link.</h2>
-      <p style="font-size:15.5px;color:var(--muted);line-height:1.65;margin:0">Expo is reached with a private, tokenized link sent straight to you, open it whenever you want your numbers, from any device, without an account to set up or remember.</p>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section style="padding:clamp(56px,7vw,84px) clamp(20px,4vw,48px)">
-    <div style="max-width:660px;margin:0 auto;text-align:center;background:var(--panel);border:1px solid var(--stroke);border-radius:24px;padding:clamp(40px,6vw,52px) clamp(28px,5vw,48px)">
-      <h2 style="font-family:'Manrope',sans-serif;font-size:clamp(24px,3.2vw,32px);font-weight:900;color:#fff;line-height:1.2;letter-spacing:-.4px;margin:0 0 22px">See your numbers clearly.</h2>
-      <a href="https://casava.ai/onboard.html" style="display:inline-block;background:var(--orange);color:#fff;padding:15px 36px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none" style-hover="filter:brightness(1.08)">Start your free trial →</a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer style="background:#000;border-top:1px solid var(--stroke);padding:32px clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:18px">
-    <div style="max-width:1180px;margin:0 auto;width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
-      <a href="/" style="font-family:'Manrope',sans-serif;font-size:19px;font-weight:900;color:#fff;text-decoration:none">casava<span style="color:#fff">.</span>a<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;transform:translateX(-50%);top:0.17em;width:0.15em;height:0.15em;border-radius:50%;background:var(--orange)"></span></span></a>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Products</div>
-        <a href="/casava" style="font-size:13px;color:var(--muted);text-decoration:none" style-hover="color:#fff">Casava</a>
-        <a href="/zara" style="font-size:13px;color:var(--muted);text-decoration:none" style-hover="color:#fff">Zara</a>
-        <a href="/expo" style="font-size:13px;color:var(--muted);text-decoration:none" style-hover="color:#fff">Expo</a>
-      </div>
-      <div style="display:flex;gap:24px">
-        <a href="/faq" style="font-size:13px;color:var(--muted);text-decoration:none" style-hover="color:#fff">FAQ</a>
-        <a href="/privacy" style="font-size:13px;color:var(--muted);text-decoration:none" style-hover="color:#fff">Privacy</a>
-        <a href="/terms" style="font-size:13px;color:var(--muted);text-decoration:none" style-hover="color:#fff">Terms</a>
-        <a href="mailto:info@casava.ai" style="font-size:13px;color:var(--muted);text-decoration:none" style-hover="color:#fff">info@casava.ai</a>
-      </div>
-    </div>
-    <div style="max-width:1180px;margin:0 auto;width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid var(--stroke)">
-      <p style="font-size:12.5px;color:#5f5c56;margin:0">© 2026 Casava · Catering automation for food businesses</p>
-      <p style="font-size:12.5px;color:#5f5c56;margin:0">Meal prep services coming soon</p>
-    </div>
-  </footer>
-
-</main>
-
-</x-dc>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Expo gives catering businesses a real-time view of revenue, active orders, quote value and recent bookings through a secure link." /><meta name="theme-color" content="#000c36" />
+    <meta property="og:title" content="Expo | Your catering business at a glance" /><meta property="og:description" content="Real-time catering analytics from a secure link. No login and no app to install." /><meta property="og:type" content="website" /><meta property="og:url" content="https://www.casava.ai/expo" /><link rel="canonical" href="https://www.casava.ai/expo" />
+    <title>Expo | Your catering business at a glance</title><link rel="icon" href="assets/images/brand/Favicon-32px.png" type="image/png" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" /><script>document.documentElement.classList.add("js");</script><link rel="stylesheet" href="assets/css/site.css" /><link rel="stylesheet" href="assets/css/products.css" />
+  </head>
+  <body class="product-page">
+    <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" data-header><div class="nav-shell"><a class="brand" href="index.html" aria-label="Casava AI home"><img src="assets/images/brand/logo.png" alt="Casava AI" width="171" height="40" /></a><nav class="desktop-nav" aria-label="Main navigation"><a href="index.html#how-it-works">How it works</a><a href="index.html#products">Products</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a></nav><div class="nav-actions"><a class="text-link desktop-only" href="mailto:info@casava.ai">Contact</a><a class="button button-small button-navy" href="onboard.html">Start free trial</a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open navigation" data-menu-button><span></span><span></span></button></div></div></header><nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" data-mobile-nav><a href="index.html#how-it-works">How it works</a><a href="casava.html">Casava</a><a href="zara.html">Zara</a><a href="expo.html">Expo</a><a class="mobile-nav-cta" href="onboard.html">Start free trial</a></nav>
+    <main id="main-content">
+      <section class="detail-hero" style="--detail-accent:var(--teal)"><div class="container detail-hero-grid"><div class="reveal"><p class="detail-kicker">Expo analytics</p><h1 class="detail-title">Your business, <span>at a glance.</span></h1><p class="detail-lede">Real-time catering analytics from a secure link. No account to set up, no login to remember and no app to install.</p><div class="detail-actions"><a class="button button-orange" href="onboard.html">Start 30 day free trial</a><a class="button button-quiet" href="#metrics">Explore the dashboard</a></div></div><div class="detail-visual reveal"><img class="expo-phone" src="expo-dashboard-phone.png" alt="Expo dashboard on a mobile phone showing revenue, order categories and recent bookings" /></div></div></section>
+      <section class="detail-section detail-section-dark" id="metrics"><div class="container"><header class="detail-heading reveal"><p class="eyebrow">Key metrics</p><h2>Four numbers that keep the business clear.</h2><p>See what has been earned, what is active, what is waiting and what just booked.</p></header><div class="metric-grid"><article class="metric-card reveal"><b>$9.8k</b><strong>Total revenue</strong><p>Booked and paid in the current period.</p></article><article class="metric-card reveal"><b>14</b><strong>Active orders</strong><p>Confirmed events that are still to be delivered.</p></article><article class="metric-card reveal"><b>$1.7k</b><strong>Value in queue</strong><p>Quotes sent and currently awaiting approval.</p></article><article class="metric-card reveal"><b>6</b><strong>Recent bookings</strong><p>Events confirmed during the last seven days.</p></article></div></div></section>
+      <section class="detail-section"><div class="container"><header class="detail-heading reveal"><p class="eyebrow">Built for quick decisions</p><h2>Know where attention is needed.</h2><p>Expo translates the booking workflow into a calm operating view that works on any device.</p></header><div class="feature-stack"><article class="feature-row reveal"><div class="feature-copy"><span>Live overview</span><h3>Revenue and bookings without a spreadsheet.</h3><p>See paid value, open business and active events together, with the numbers updated as Casava moves work forward.</p></div><div class="feature-demo"><div class="mini-document"><header><span>This month</span><strong>On track</strong></header><div><span>Revenue received</span><b>$9,800</b></div><div><span>Quotes in queue</span><b>$1,700</b></div><div><span>Upcoming events</span><b>14</b></div></div></div></article><article class="feature-row reveal"><div class="feature-copy"><span>Recent activity</span><h3>From new inquiry to confirmed event.</h3><p>Review the latest movement across enquiries, quotes and payments without opening each customer record.</p></div><div class="feature-demo"><div class="detail-flow"><div class="is-current"><i>1</i><span><strong>Corporate lunch</strong><small>Payment received</small></span><b>Now</b></div><div><i>2</i><span><strong>Birthday party</strong><small>Quote sent</small></span><b>Today</b></div><div><i>3</i><span><strong>Tolu Adeyemi</strong><small>New inquiry</small></span><b>Today</b></div></div></div></article></div></div></section>
+      <section class="detail-section detail-section-soft"><div class="container"><header class="detail-heading reveal"><p class="eyebrow">Secure access</p><h2>No login. No app. Just your private dashboard link.</h2><p>Expo is reached through a private, tokenized link sent directly to you. Open it whenever you need your numbers, from any device.</p></header><div class="steps-grid"><article class="step-card reveal"><span>1</span><h3>Private by design</h3><p>Your dashboard is protected by a unique tokenized link.</p></article><article class="step-card reveal"><span>2</span><h3>Ready on any device</h3><p>Use the same view on mobile, tablet or desktop.</p></article><article class="step-card reveal"><span>3</span><h3>Always current</h3><p>The view changes as bookings, quotes and payments move.</p></article></div></div></section>
+      <section class="detail-section"><div class="container"><div class="detail-cta reveal"><h2>See your numbers clearly.</h2><p>Give your catering operation a live view without adding another application to manage.</p><div class="detail-actions"><a class="button button-orange" href="onboard.html">Start your free trial</a><a class="button button-on-dark" href="mailto:info@casava.ai">Ask about Expo</a></div></div></div></section>
+    </main>
+    <footer class="site-footer"><div class="container footer-top"><div class="footer-brand"><a href="index.html"><img src="assets/images/brand/logo.png" alt="Casava AI" width="181" height="42" /></a><p>The operational partner for independent caterers.</p></div><div class="footer-column"><span>Explore</span><a href="index.html#how-it-works">How it works</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a></div><div class="footer-column"><span>Products</span><a href="casava.html">Casava</a><a href="zara.html">Zara</a><a href="expo.html">Expo</a></div><div class="footer-column"><span>Contact</span><a href="mailto:info@casava.ai">info@casava.ai</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div><div class="container footer-bottom"><p>© 2026 Casava AI. All rights reserved.</p><p>Catering automation built for food businesses.</p></div></footer><script src="assets/js/site.js"></script>
+  </body>
 </html>
