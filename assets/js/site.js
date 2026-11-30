@@ -33,6 +33,19 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closeMenu();
 });
 
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href*='#']");
+  if (!link) return;
+  const destination = new URL(link.href, window.location.href);
+  if (destination.origin !== window.location.origin || destination.pathname !== window.location.pathname || !destination.hash) return;
+  const target = document.getElementById(destination.hash.slice(1));
+  if (!target) return;
+  event.preventDefault();
+  closeMenu();
+  target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  window.history.pushState(null, "", destination.hash);
+});
+
 const revealItems = document.querySelectorAll(".reveal");
 
 if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -72,6 +85,32 @@ if (rotatingWord && !reduceMotion) {
       rotatingWord.classList.add("word-in");
     }, 330);
   }, 3200);
+}
+
+const parallaxSection = document.querySelector("[data-parallax-section]");
+const parallaxBackdrop = document.querySelector("[data-parallax-backdrop]");
+let parallaxFrame = null;
+
+const renderParallax = () => {
+  parallaxFrame = null;
+  if (!parallaxSection || !parallaxBackdrop) return;
+  const bounds = parallaxSection.getBoundingClientRect();
+  if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+  const travel = window.innerHeight + bounds.height;
+  const progress = (window.innerHeight - bounds.top) / travel;
+  const offset = (progress - 0.5) * 110;
+  parallaxBackdrop.style.setProperty("--parallax-y", `${offset.toFixed(2)}px`);
+};
+
+const queueParallax = () => {
+  if (parallaxFrame !== null) return;
+  parallaxFrame = window.requestAnimationFrame(renderParallax);
+};
+
+if (parallaxSection && parallaxBackdrop && !reduceMotion && window.matchMedia("(min-width: 761px)").matches) {
+  renderParallax();
+  window.addEventListener("scroll", queueParallax, { passive: true });
+  window.addEventListener("resize", queueParallax, { passive: true });
 }
 
 const phone = document.querySelector("[data-phone]");
