@@ -1,389 +1,530 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Casava: Turn catering requests into confirmed bookings, automatically</title>
-<meta name="description" content="From the first inquiry to a paid, scheduled event: replies, quotes, invoices, payments and calendar booking, all handled. You just approve.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Casava">
-<meta property="og:title" content="Casava: Turn catering requests into confirmed bookings, automatically">
-<meta property="og:description" content="From the first inquiry to a paid, scheduled event: replies, quotes, invoices, payments and calendar booking, all handled. You just approve.">
-<meta property="og:url" content="https://casava.ai">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Casava: Turn catering requests into confirmed bookings, automatically">
-<meta name="twitter:description" content="From the first inquiry to a paid, scheduled event: replies, quotes, invoices, payments and calendar booking, all handled. You just approve.">
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800;900&display=swap" rel="stylesheet">
-<style>
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:#f8faf8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  image-slot{display:block;width:100%;height:100%}
-  ::selection{background:rgba(245,100,27,.22)}
-  summary{list-style:none}
-  summary::-webkit-details-marker{display:none}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-  @keyframes rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
-  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-  @media (max-width:880px){
-    [data-hero]{grid-template-columns:1fr !important;}
-    [data-hero] > div:last-child{max-width:440px;margin:0 auto;width:100%;}
-    [data-steps]{grid-template-columns:1fr 1fr !important;}
-    [data-steps] > div[data-hero-step]{grid-column:span 2 !important;}
-    [data-pricing]{grid-template-columns:1fr !important;}
-    [data-pain]{grid-template-columns:1fr !important;}
-  }
-  [data-mobile-menu]{display:none}
-  @media (max-width:600px){
-    [data-nav-links]{display:none !important;}
-    [data-mobile-menu]{display:block !important;}
-    [data-steps]{grid-template-columns:1fr !important;}
-    [data-steps] > div[data-hero-step]{grid-column:span 1 !important;}
-    [data-hero-bg]{background-image:none !important;background-color:#0d1c2e !important;}
-    [data-hero-audience]{display:none !important;}
-  }
-  @media (max-width:900px){
-    [data-cta-panels]{grid-template-columns:1fr !important;}
-    [data-cta-photo]{min-height:280px !important;}
-    [data-cta-text]{padding:44px 32px !important;}
-  }
-</style>
-<script>
-var STRIPE_PUBLISHABLE_KEY = 'pk_test_51TqJ2eRhvEAt9kbNcuOOnjZFWFlCgUaFeo4LVLnS3KzjZgSLcXCDewbPwS0j86De6CbPLe23qG5VDKhfEEYsUdgI00I6mQ4Gfo';
-var stripe_checkout = null;
-var stripe_js_parts = ['https://', 'js.stripe', '.com/v3/'];
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Casava turns catering requests into confirmed bookings. Replies, quotes, invoices, payments and calendar booking are handled for you. You just approve."
+    />
+    <meta name="theme-color" content="#000c36" />
+    <meta property="og:title" content="Casava AI | Catering automation that creates capacity" />
+    <meta
+      property="og:description"
+      content="From the first inquiry to a paid, scheduled event, Casava handles the work behind your catering business."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.casava.ai/" />
+    <title>Casava AI | Turn catering requests into confirmed bookings</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/Favicon-32px.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/images/brand/Favicon-48px.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script>document.documentElement.classList.add("js");</script>
+    <link rel="stylesheet" href="assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
-function load_stripe_js(cb) {
-  if (typeof Stripe !== 'undefined') { cb(); return; }
-  var s = document.createElement('script');
-  s.onload = cb;
-  s.src = stripe_js_parts.join('');
-  document.head.appendChild(s);
-}
+    <header class="site-header" data-header>
+      <div class="nav-shell">
+        <a class="brand" href="#top" aria-label="Casava AI home">
+          <img src="assets/images/brand/logo.png" alt="Casava AI" width="171" height="40" />
+        </a>
 
-function close_stripe_modal() {
-  var overlay = document.getElementById('stripe-modal-overlay');
-  if (overlay) { overlay.style.display = 'none'; }
-  if (stripe_checkout) { stripe_checkout.destroy(); stripe_checkout = null; }
-  var container = document.getElementById('stripe-checkout-container');
-  if (container) { container.innerHTML = ''; }
-}
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a>
+          <a href="#products">Products</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
 
-document.addEventListener('click', function (evt3) {
-  if (evt3.target && evt3.target.id === 'stripe-modal-close') { close_stripe_modal(); }
-  if (evt3.target && evt3.target.id === 'stripe-modal-overlay') { close_stripe_modal(); }
-});
+        <div class="nav-actions">
+          <a class="text-link desktop-only" href="mailto:info@casava.ai">Contact</a>
+          <a class="button button-small button-navy" href="onboard.html?path=trial">Start free trial</a>
+          <button
+            class="menu-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-navigation"
+            aria-label="Open navigation"
+            data-menu-button
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
 
-document.addEventListener('click', function (evt) {
-  var btn = evt.target.closest('[data-checkout-tier]');
-  if (!btn) { return; }
-  var tier = btn.getAttribute('data-checkout-tier');
-  var wrap = btn.parentElement;
-  var err = wrap.querySelector('[data-checkout-error]');
-  if (err) { err.style.display = 'none'; }
-  var label = btn.textContent;
-  btn.textContent = 'Processing...';
-  btn.disabled = true;
-  var payload = {};
-  payload.tier = tier;
-  fetch('https://casava-ai.app.n8n.cloud/webhook/create-checkout', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  })
-    .then(function (res) { if (!res.ok) { throw new Error('bad response'); } return res.json(); })
-    .then(function (result) {
-      var data = Array.isArray(result) ? result[0] : result;
-      var client_secret = data.clientSecret;
-      if (!client_secret) { throw new Error('missing clientSecret'); }
-      var overlay = document.getElementById('stripe-modal-overlay');
-      if (overlay) { overlay.style.display = 'flex'; }
-      load_stripe_js(function () {
-        var stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
-        stripe.initEmbeddedCheckout({ clientSecret: client_secret }).then(function (checkout) {
-          stripe_checkout = checkout;
-          checkout.mount('#stripe-checkout-container');
-        });
-      });
-      btn.textContent = label;
-      btn.disabled = false;
-    })
-    .catch(function () {
-      btn.textContent = label;
-      btn.disabled = false;
-      if (err) { err.textContent = 'Something went wrong. Please try again or contact support@casava.ai'; err.style.display = 'block'; }
-    });
-});
-</script>
-</helmet>
+    <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" data-mobile-nav>
+      <a href="#how-it-works">How it works</a>
+      <a href="#products">Products</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="mailto:info@casava.ai">Contact</a>
+      <a class="mobile-nav-cta" href="onboard.html?path=trial">Start free trial</a>
+    </nav>
 
-<template id="__bundler_thumbnail" data-bg-color="#f8faf8">
-  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1200" height="800" fill="#f8faf8"/>
-    <text x="600" y="400" font-family="Manrope, sans-serif" font-size="96" font-weight="900" fill="#005231" text-anchor="middle" dominant-baseline="central">casava<tspan fill="#F5641B">.</tspan>aı</text>
-  </svg>
-</template>
-
-<main data-screen-label="Homepage" style="--green-dark:#005231;--green-mid:#006d42;--olive:#6f5c2b;--orange:{{ accent }};--orange-light:#fbe3d2;--orange-mid:#f0b489;--bg:#f8faf8;--surface:#f1f5f0;--body:#1e1b17;--muted:#4c463a;--border:#e2ece6;--motion:{{ motion }};font-family:'Inter',system-ui,sans-serif;color:var(--body);background:var(--bg);overflow-x:hidden">
-
-  <!-- ============ NAV ============ -->
-  <nav style="background:#fff;border-bottom:1px solid var(--border);padding:0 clamp(20px,4vw,48px);height:68px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:200;backdrop-filter:blur(8px)">
-    <a href="#top" style="font-family:'Manrope',sans-serif;font-size:23px;font-weight:900;color:var(--green-dark);letter-spacing:-.5px;text-decoration:none">casava<span style="color:var(--body)">.</span>a<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;transform:translateX(-50%);top:0.17em;width:0.15em;height:0.15em;border-radius:50%;background:var(--orange)"></span></span></a>
-    <div style="display:flex;align-items:center;gap:clamp(14px,3vw,30px)">
-      <div style="display:flex;align-items:center;gap:clamp(14px,3vw,30px)" data-nav-links>
-        <a href="#how" style="font-size:14px;font-weight:500;color:var(--body);text-decoration:none" style-hover="color:var(--green-dark)">How it works</a>
-        <details style="position:relative">
-          <summary style="font-size:14px;font-weight:500;color:var(--body);display:flex;align-items:center;gap:5px;cursor:pointer">Products<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"></path></svg></summary>
-          <div style="position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 18px 40px rgba(30,27,23,.14);padding:8px;display:flex;flex-direction:column;gap:2px;min-width:170px;z-index:50">
-            <a href="/casava" style="font-size:13.5px;font-weight:600;color:var(--body);text-decoration:none;padding:9px 12px;border-radius:9px" style-hover="background:var(--surface)">Casava</a>
-            <a href="/zara" style="font-size:13.5px;font-weight:600;color:var(--body);text-decoration:none;padding:9px 12px;border-radius:9px" style-hover="background:var(--surface)">Zara</a>
-            <a href="/expo" style="font-size:13.5px;font-weight:600;color:var(--body);text-decoration:none;padding:9px 12px;border-radius:9px" style-hover="background:var(--surface)">Expo</a>
+    <main id="main-content">
+      <section class="hero" id="top">
+        <div class="container hero-copy">
+          <p class="eyebrow hero-eyebrow reveal">
+            <span class="hero-cutlery" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 3v7M4.5 3v4.5A2.5 2.5 0 0 0 7 10a2.5 2.5 0 0 0 2.5-2.5V3M7 10v11M15 3v18M15 3c3 1.5 4.5 4 4.5 7.5H15" /></svg>
+            </span>
+            Built for restaurants and caterers
+          </p>
+          <h1 class="hero-title reveal">
+            Turn catering requests into
+            <span class="rotating-line" aria-live="polite">
+              <span data-rotating-word>confirmed bookings.</span>
+            </span>
+            <span class="accent-text">Automatically.</span>
+          </h1>
+          <p class="hero-lede reveal">
+            From the first inquiry to a paid, scheduled event, replies, quotes, invoices, payments and
+            calendar booking are handled for you. You just approve.
+          </p>
+          <div class="hero-actions reveal">
+            <a class="button button-orange" href="onboard.html?path=trial">Start 30 day free trial</a>
+            <a class="button button-quiet" href="#how-it-works">See how it works</a>
           </div>
-        </details>
-        <a href="/pricing" style="font-size:14px;font-weight:500;color:var(--body);text-decoration:none" style-hover="color:var(--green-dark)">Pricing</a>
-        <a href="/faq" style="font-size:14px;font-weight:500;color:var(--body);text-decoration:none" style-hover="color:var(--green-dark)">FAQ</a>
-      </div>
-      <a href="https://casava.ai/onboard.html" style="background:var(--orange);color:#fff;padding:10px 22px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap" style-hover="filter:brightness(1.06)">Start free trial</a>
-      <details data-mobile-menu style="display:none;position:relative">
-        <summary style="cursor:pointer;padding:6px;display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--body)" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="17" x2="21" y2="17"></line></svg></summary>
-        <div style="position:absolute;top:calc(100% + 12px);right:0;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 18px 40px rgba(30,27,23,.14);padding:8px;display:flex;flex-direction:column;gap:2px;min-width:190px;z-index:250">
-          <a href="#how" style="font-size:14.5px;font-weight:600;color:var(--body);text-decoration:none;padding:11px 14px;border-radius:9px" style-hover="background:var(--surface)">How it works</a>
-          <a href="/casava" style="font-size:14.5px;font-weight:600;color:var(--body);text-decoration:none;padding:11px 14px;border-radius:9px" style-hover="background:var(--surface)">Casava</a>
-          <a href="/zara" style="font-size:14.5px;font-weight:600;color:var(--body);text-decoration:none;padding:11px 14px;border-radius:9px" style-hover="background:var(--surface)">Zara</a>
-          <a href="/expo" style="font-size:14.5px;font-weight:600;color:var(--body);text-decoration:none;padding:11px 14px;border-radius:9px" style-hover="background:var(--surface)">Expo</a>
-          <a href="/pricing" style="font-size:14.5px;font-weight:600;color:var(--body);text-decoration:none;padding:11px 14px;border-radius:9px" style-hover="background:var(--surface)">Pricing</a>
-          <a href="/faq" style="font-size:14.5px;font-weight:600;color:var(--body);text-decoration:none;padding:11px 14px;border-radius:9px" style-hover="background:var(--surface)">FAQ</a>
+          <p class="hero-note reveal">No credit card. Set up in under 10 minutes.</p>
         </div>
-      </details>
-    </div>
-  </nav>
 
-  <!-- ============ HERO ============ -->
-  <header id="top" style="position:relative;border-bottom:1px solid var(--border);overflow:hidden;background-color:#0d1c2e;background-image:linear-gradient(180deg, rgba(13,28,46,.22) 0%, rgba(13,28,46,.05) 30%, rgba(13,28,46,.35) 100%), url('hero-kitchen.jpg');background-size:cover;background-position:center 20%" data-hero-bg>
-    <div style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:clamp(48px,6vw,86px) clamp(20px,4vw,48px) clamp(56px,6vw,80px);display:grid;grid-template-columns:1fr 440px;gap:clamp(32px,5vw,64px);align-items:center" data-hero>
-      <div>
-        <div style="display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7a3a12;background:var(--orange-light);border:1px solid var(--orange-mid);padding:6px 14px;border-radius:999px;margin-bottom:24px;animation:rise .6s ease both">
-          <span style="width:7px;height:7px;border-radius:50%;background:var(--orange);animation:blink 1.8s infinite;animation-play-state:var(--motion)"></span>Catering automation built for food businesses
-        </div>
-        <p data-hero-audience style="font-size:14px;font-weight:600;color:#e8e0d3;margin:0 0 14px;animation:rise .6s ease .08s both">Built for restaurants, caterers, and any food business offering catering services.</p>
-        <h1 style="font-family:'Manrope',sans-serif;font-size:clamp(38px,5.4vw,60px);font-weight:900;line-height:1.05;letter-spacing:-1.2px;margin:0 0 20px;animation:rise .6s ease .05s both;color:#fff">Turn catering requests into confirmed bookings. <em style="color:#9FE1CB;font-style:italic">Automatically.</em></h1>
-        <p style="font-size:clamp(16px,1.5vw,19px);color:#d8d2c4;line-height:1.65;margin:0 0 30px;max-width:480px;animation:rise .6s ease .12s both">From the first inquiry to a paid, scheduled event: replies, quotes, invoices, payments and calendar booking, all handled for you. You just approve.</p>
-        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;animation:rise .6s ease .2s both">
-          <a href="https://casava.ai/onboard.html" style="background:var(--orange);color:#fff;padding:16px 34px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none" style-hover="filter:brightness(1.08)">Start 30-day free trial</a>
-          <span style="font-size:13px;color:#cfc7b6">30 days free. <strong style="color:#9FE1CB">No credit card.</strong></span>
-        </div>
-      </div>
-    </div>
-  </header>
+        <div class="container hero-visual-wrap reveal">
+          <div class="hero-stage" data-hero-stage>
+            <div class="hero-photo" aria-hidden="true">
+              <img src="assets/images/site/hero-kitchen.jpg" alt="" />
+            </div>
+            <div class="stage-pattern" aria-hidden="true"></div>
 
-  <!-- ============ PROBLEM ============ -->
-  <section style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:clamp(52px,7vw,76px) clamp(20px,4vw,48px)">
-    <div style="max-width:1180px;margin:0 auto">
-      <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:10px">Why Casava?</div>
-      <h2 style="font-family:'Manrope',sans-serif;font-size:clamp(26px,3.6vw,40px);font-weight:900;line-height:1.1;letter-spacing:-.5px;margin:0 0 10px">Stop the catering chaos.</h2>
-      <p style="font-size:17px;color:var(--body);line-height:1.6;max-width:520px;margin:0 0 40px">You're a caterer, not an admin. Casava eliminates the friction eating into your time and revenue.</p>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px" data-pain>
-        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px">
-          <h3 style="font-size:17px;font-weight:800;margin:0 0 8px">Leads gone cold</h3>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin:0 0 12px">A client inquires at 11pm and books whoever replies first. Revenue walks out while you sleep.</p>
-          <p style="font-size:15px;font-style:italic;color:var(--muted);opacity:.75;line-height:1.5;margin:0 0 14px">"Leads contacted within 5 minutes are 21x more likely to convert than those contacted after 30 minutes."<sup>1</sup></p>
-          <div style="font-size:14px;font-weight:600;color:var(--green-dark);display:flex;gap:8px;padding-top:14px;border-top:1px solid var(--surface)"><span>✓</span>Casava replies instantly, 24/7</div>
-        </div>
-        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px">
-          <h3 style="font-size:17px;font-weight:800;margin:0 0 8px">The admin grind</h3>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin:0 0 12px">Quotes, invoices, calendar updates, payment chasing: dozens of minutes of paperwork on every booking.</p>
-          <p style="font-size:15px;font-style:italic;color:var(--muted);opacity:.75;line-height:1.5;margin:0 0 14px">"60% of business owners could save 30% of their time by automating routine tasks."<sup>2</sup></p>
-          <div style="font-size:14px;font-weight:600;color:var(--green-dark);display:flex;gap:8px;padding-top:14px;border-top:1px solid var(--surface)"><span>✓</span>All of it automated after one approval</div>
-        </div>
-        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px">
-          <h3 style="font-size:17px;font-weight:800;margin:0 0 8px">Details fall through the cracks</h3>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin:0 0 12px">Guest count, allergies, delivery address, timing, passed along by phone call, sticky note, and spreadsheet before it reaches the kitchen. Something always gets dropped.</p>
-          <p style="font-size:15px;font-style:italic;color:var(--muted);opacity:.75;line-height:1.5;margin:0 0 14px">"Businesses hear from only 4% of dissatisfied customers."<sup>3</sup></p>
-          <div style="font-size:14px;font-weight:600;color:var(--green-dark);display:flex;gap:8px;padding-top:14px;border-top:1px solid var(--surface)"><span>✓</span>Casava captures every detail once and carries it through automatically</div>
-        </div>
-      </div>
-      <p style="font-size:10px;color:var(--muted);opacity:.65;line-height:1.6;margin:20px 0 0;text-align:center">1 MIT / InsideSales.com research, published via Harvard Business Review. 2 McKinsey. 3 Technical Assistance Research Programs (TARP), originally commissioned by the White House Office of Consumer Affairs.</p>
-    </div>
-  </section>
+            <div class="floating-status status-inquiry" aria-hidden="true">
+              <span class="status-symbol">1</span>
+              <span><strong>New inquiry</strong><small>Saturday dinner, 60 guests</small></span>
+            </div>
 
-  <!-- ============ HOW IT WORKS ============ -->
-  <section id="how" style="padding:clamp(56px,7vw,84px) clamp(20px,4vw,48px)">
-    <div style="max-width:1180px;margin:0 auto">
-      <div style="text-align:center;margin-bottom:44px">
-        <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:10px">How it works</div>
-        <h2 style="font-family:'Manrope',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.08;letter-spacing:-.5px;margin:0 0 12px">Six steps. Only one is yours.</h2>
-        <p style="font-size:17px;color:var(--muted);line-height:1.6;max-width:560px;margin:0 auto">The whole booking runs itself, start to finish. Your job is a single tap.</p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px" data-steps>
-        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,27,23,.08)">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px"><span style="font-family:'Manrope',sans-serif;font-size:13px;font-weight:800;color:var(--orange)">Step 01</span><span style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-dark);background:#e5f2ea;padding:4px 9px;border-radius:99px">Automatic</span></div>
-          <h3 style="font-size:17px;font-weight:800;margin:0 0 8px">They tell you what they need</h3>
-          <p style="font-size:14.5px;color:var(--muted);line-height:1.6;margin:0">A simple request form, filled out on their own time, any hour, any day.</p>
-        </div>
-        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,27,23,.08)">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px"><span style="font-family:'Manrope',sans-serif;font-size:13px;font-weight:800;color:var(--orange)">Step 02</span><span style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-dark);background:#e5f2ea;padding:4px 9px;border-radius:99px">Automatic</span></div>
-          <h3 style="font-size:17px;font-weight:800;margin:0 0 8px">A quote, built in seconds</h3>
-          <p style="font-size:14.5px;color:var(--muted);line-height:1.6;margin:0">Priced line by line using your rules, then sent straight to the client.</p>
-        </div>
-        <div data-hero-step style="background:var(--green-dark);border-radius:16px;padding:26px;color:#fff;position:relative;overflow:hidden">
-          <div style="position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:20px 20px"></div>
-          <div style="position:relative;display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px"><span style="font-family:'Manrope',sans-serif;font-size:13px;font-weight:800;color:#bfe3cf">Step 03</span><span style="font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green-dark);background:#fff;padding:4px 9px;border-radius:99px">Your one move</span></div>
-          <h3 style="position:relative;font-family:'Manrope',sans-serif;font-size:19px;font-weight:900;margin:0 0 8px">Tap approve</h3>
-          <p style="position:relative;font-size:14.5px;color:rgba(255,255,255,.86);line-height:1.6;margin:0">One tap, right from a notification on WhatsApp, Telegram, SMS or email. No new app to learn, just the one you already use.</p>
-        </div>
-        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,27,23,.08)">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px"><span style="font-family:'Manrope',sans-serif;font-size:13px;font-weight:800;color:var(--orange)">Step 04</span><span style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-dark);background:#e5f2ea;padding:4px 9px;border-radius:99px">Automatic</span></div>
-          <h3 style="font-size:17px;font-weight:800;margin:0 0 8px">Invoice, on its way</h3>
-          <p style="font-size:14.5px;color:var(--muted);line-height:1.6;margin:0">Created and sent the moment you approve, with your terms already applied.</p>
-        </div>
-        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,27,23,.08)">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px"><span style="font-family:'Manrope',sans-serif;font-size:13px;font-weight:800;color:var(--orange)">Step 05</span><span style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-dark);background:#e5f2ea;padding:4px 9px;border-radius:99px">Automatic</span></div>
-          <h3 style="font-size:17px;font-weight:800;margin:0 0 8px">Payment, tracked</h3>
-          <p style="font-size:14.5px;color:var(--muted);line-height:1.6;margin:0">Deposits, balances and reminders handled. No chasing required.</p>
-        </div>
-        <div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:26px" style-hover="transform:translateY(-4px);box-shadow:0 18px 40px rgba(30,27,23,.08)">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px"><span style="font-family:'Manrope',sans-serif;font-size:13px;font-weight:800;color:var(--orange)">Step 06</span><span style="font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-dark);background:#e5f2ea;padding:4px 9px;border-radius:99px">Automatic</span></div>
-          <h3 style="font-size:17px;font-weight:800;margin:0 0 8px">On the calendar</h3>
-          <p style="font-size:14.5px;color:var(--muted);line-height:1.6;margin:0">Booked the second payment clears. Confirmation sent, nothing double-booked.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+            <div class="phone" data-phone aria-label="Casava booking workflow preview">
+              <div class="phone-topbar">
+                <span>9:41</span>
+                <span class="phone-sensors"><i></i><i></i><i></i></span>
+              </div>
+              <div class="phone-appbar">
+                <img src="assets/images/brand/Favicon-32px.png" alt="" width="32" height="32" />
+                <span><strong>Casava</strong><small>Working on your inquiry</small></span>
+                <span class="online-dot" aria-label="Online"></span>
+              </div>
+              <div class="phone-content">
+                <div class="chat-bubble customer-message">
+                  Hi, I need catering for 60 guests this Saturday. Can you help?
+                  <small>9:41 AM</small>
+                </div>
+                <div class="chat-bubble casava-message">
+                  Absolutely. I have gathered the menu, timing and delivery details.
+                  <small>9:41 AM</small>
+                </div>
+                <div class="approval-card">
+                  <span class="approval-label">Ready for you</span>
+                  <strong>Quote for Amina's dinner</strong>
+                  <div class="approval-meta"><span>60 guests</span><span>Saturday</span></div>
+                  <button type="button" tabindex="-1">Approve quote</button>
+                </div>
+                <div class="workflow-strip" aria-hidden="true">
+                  <span class="done">Inquiry</span>
+                  <span class="done">Quote</span>
+                  <span class="active">Approve</span>
+                  <span>Paid</span>
+                  <span>Booked</span>
+                </div>
+              </div>
+            </div>
 
-  <!-- ============ PRICING ============ -->
-  <section id="pricing" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:clamp(56px,7vw,84px) clamp(20px,4vw,48px)">
-    <div style="max-width:1180px;margin:0 auto">
-      <div style="text-align:center;margin-bottom:8px">
-        <div style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:10px">Plans &amp; pricing</div>
-        <h2 style="font-family:'Manrope',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.08;letter-spacing:-.5px;margin:0 0 12px">Less admin. More bookings.</h2>
-        <p style="font-size:17px;color:var(--muted);line-height:1.6;max-width:520px;margin:0 auto">Three tiers to match where you are. Start free for 30 days.</p>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;align-items:start" data-pricing>
-        <div style="background:#fff;border:1px solid var(--border);border-radius:20px;padding:30px;display:flex;flex-direction:column">
-          <div style="font-family:'Manrope',sans-serif;font-size:24px;font-weight:900;letter-spacing:-.5px;margin-bottom:6px;text-align:center">Simmer</div>
-          <p style="text-align:center;font-size:15px;color:var(--muted);margin:0 0 10px">For food businesses getting started with catering automation</p>
-          <div style="text-align:center;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)"><span style="font-family:'Manrope',sans-serif;font-size:32px;font-weight:900;color:var(--body)">$97</span><div style="font-size:12px;color:var(--muted);margin-top:2px">per month <span style="color:var(--muted);opacity:.6">USD</span></div></div>
-          <div style="display:flex;flex-direction:column;gap:11px">
-            <div style="display:flex;gap:9px;font-size:14px;color:var(--muted);line-height:1.45"><span style="color:var(--green-dark);font-weight:800">✓</span>AI inquiry replies, 24/7</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:var(--muted);line-height:1.45"><span style="color:var(--green-dark);font-weight:800">✓</span>Auto-generated quotes</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:var(--muted);line-height:1.45"><span style="color:var(--green-dark);font-weight:800">✓</span>Seamless invoicing</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:var(--muted);line-height:1.45"><span style="color:var(--green-dark);font-weight:800">✓</span>Automatic calendar scheduling</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:var(--muted);line-height:1.45"><span style="color:var(--green-dark);font-weight:800">✓</span>Approve from any messaging app</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:var(--muted);line-height:1.45"><span style="color:var(--green-dark);font-weight:800">✓</span>Zara: account configuration</div>
+            <div class="floating-status status-booked" aria-hidden="true">
+              <span class="status-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 3v3M17 3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
+                  <path d="m9 14 2 2 4-4" />
+                </svg>
+              </span>
+              <span><strong>Event confirmed</strong><small>Deposit paid and added to calendar</small></span>
+            </div>
           </div>
-          <button type="button" data-checkout-tier="simmer" style="display:block;width:100%;text-align:center;background:#005231;color:#fff;font-size:14px;font-weight:700;padding:13px;border-radius:999px;border:none;cursor:pointer;margin-top:20px" style-hover="filter:brightness(1.08)">Subscribe now</button>
-          <div data-checkout-error style="display:none;color:#c0392b;font-size:12px;margin-top:8px;text-align:center"></div>
         </div>
-        <div style="background:var(--body);border:1px solid var(--body);border-radius:20px;padding:30px;position:relative;display:flex;flex-direction:column">
-          <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:999px;white-space:nowrap">Most popular</div>
-          <div style="font-family:'Manrope',sans-serif;font-size:24px;font-weight:900;letter-spacing:-.5px;margin-bottom:6px;color:#fff;text-align:center">Sauté</div>
-          <p style="text-align:center;font-size:15px;color:rgba(255,248,241,.65);margin:0 0 10px">For growing operations that want deeper control and insights</p>
-          <div style="text-align:center;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.14)"><span style="font-family:'Manrope',sans-serif;font-size:32px;font-weight:900;color:#fff">$199</span><div style="font-size:12px;color:rgba(255,248,241,.65);margin-top:2px">per month <span style="color:rgba(255,248,241,.5)">USD</span></div></div>
-          <div style="display:flex;flex-direction:column;gap:11px">
-            <div style="display:flex;gap:9px;font-size:14px;color:rgba(255,248,241,.85);line-height:1.45"><span style="color:#9FE1CB;font-weight:800">✓</span>Everything in Simmer</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:rgba(255,248,241,.85);line-height:1.45"><span style="color:#9FE1CB;font-weight:800">✓</span>Zara: full configuration, including menu &amp; prices</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:rgba(255,248,241,.85);line-height:1.45"><span style="color:#9FE1CB;font-weight:800">✓</span>Custom quote templates</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:rgba(255,248,241,.85);line-height:1.45"><span style="color:#9FE1CB;font-weight:800">✓</span>Multi-channel approvals (WhatsApp, Telegram, SMS, Email)</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:rgba(255,248,241,.85);line-height:1.45"><span style="color:#9FE1CB;font-weight:800">✓</span>Team access</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:rgba(255,248,241,.85);line-height:1.45"><span style="color:#9FE1CB;font-weight:800">✓</span>Expo business dashboard</div>
+      </section>
+
+      <section class="ticker-section" aria-label="Casava capabilities">
+        <div class="ticker" data-ticker>
+          <div class="ticker-track">
+            <span>Instant replies</span><i></i><span>Smart quotes</span><i></i><span>One tap approval</span><i></i>
+            <span>Invoices</span><i></i><span>Payment tracking</span><i></i><span>Calendar booking</span><i></i>
+            <span>Instant replies</span><i></i><span>Smart quotes</span><i></i><span>One tap approval</span><i></i>
+            <span>Invoices</span><i></i><span>Payment tracking</span><i></i><span>Calendar booking</span><i></i>
           </div>
-          <button type="button" data-checkout-tier="saute" style="display:block;width:100%;text-align:center;background:#F5641B;color:#fff;font-size:14px;font-weight:700;padding:13px;border-radius:999px;border:none;cursor:pointer;margin-top:20px" style-hover="filter:brightness(1.08)">Subscribe now</button>
-          <div data-checkout-error style="display:none;color:#ffb4a3;font-size:12px;margin-top:8px;text-align:center"></div>
         </div>
-        <div style="background:#fff;border:1px solid var(--border);border-radius:20px;padding:30px;display:flex;flex-direction:column">
-          <div style="font-family:'Manrope',sans-serif;font-size:24px;font-weight:900;letter-spacing:-.5px;margin-bottom:6px;text-align:center">Full Flame</div>
-          <p style="text-align:center;font-size:15px;color:var(--muted);margin:0 0 10px">For high-volume operations that need full service support</p>
-          <div style="text-align:center;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)"><span style="font-family:'Manrope',sans-serif;font-size:32px;font-weight:900;color:var(--body)">$349</span><div style="font-size:12px;color:var(--muted);margin-top:2px">per month <span style="color:var(--muted);opacity:.6">USD</span></div></div>
-          <div style="display:flex;flex-direction:column;gap:11px">
-            <div style="display:flex;gap:9px;font-size:14px;color:var(--muted);line-height:1.45"><span style="color:var(--green-dark);font-weight:800">✓</span>Everything in Sauté</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:var(--muted);line-height:1.45"><span style="color:var(--green-dark);font-weight:800">✓</span>Expo Pro (advanced analytics)</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:var(--muted);line-height:1.45"><span style="color:var(--green-dark);font-weight:800">✓</span>Full white-label, your domain, your brand, no Casava branding anywhere</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:var(--muted);line-height:1.45"><span style="color:var(--green-dark);font-weight:800">✓</span>Custom workflow configuration support</div>
-            <div style="display:flex;gap:9px;font-size:14px;color:var(--muted);line-height:1.45"><span style="color:var(--green-dark);font-weight:800">✓</span>Priority support, same-day response via your preferred channel</div>
+      </section>
+
+      <section class="section problem-section" id="why-casava" data-parallax-section>
+        <div class="problem-backdrop" data-parallax-backdrop aria-hidden="true"></div>
+        <div class="container">
+          <div class="section-heading split-heading reveal">
+            <p class="eyebrow">Why Casava</p>
+            <h2>Great catering needs room to breathe.</h2>
+            <p>
+              You are a caterer, not an admin. Casava removes the repetitive work that slows down replies,
+              bookings and growth.
+            </p>
           </div>
-          <button type="button" data-checkout-tier="full_flame" style="display:block;width:100%;text-align:center;background:#005231;color:#fff;font-size:14px;font-weight:700;padding:13px;border-radius:999px;border:none;cursor:pointer;margin-top:20px" style-hover="filter:brightness(1.08)">Subscribe now</button>
-          <div data-checkout-error style="display:none;color:#c0392b;font-size:12px;margin-top:8px;text-align:center"></div>
-        </div>
-      </div>
-      <div style="text-align:center;margin-top:32px">
-        <p style="font-size:14px;color:var(--muted);margin:0 0 16px">Want to try Casava for free? Start with a 30-day free trial. No setup fee. Cancel anytime.</p>
-        <a href="https://casava.ai/onboard.html?path=trial" style="display:inline-block;background:var(--green-dark);color:#fff;padding:14px 32px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none" style-hover="background:var(--green-mid)">Start 30-day free trial</a>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============ FINAL CTA ============ -->
-  <section style="padding:clamp(56px,7vw,84px) clamp(20px,4vw,48px)">
-    <div style="max-width:1440px;margin:0 auto;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr" data-cta-panels>
-      <div style="background:var(--green-dark);padding:64px 72px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center" data-cta-text>
-        <div style="position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px"></div>
-        <div style="position:relative;z-index:1">
-          <h2 style="font-family:'Manrope',sans-serif;font-size:clamp(26px,3.4vw,34px);font-weight:900;color:#fff;line-height:1.18;letter-spacing:-.5px;margin:0 0 12px;text-wrap:balance">First impressions are delicious. Don't let poor processes sour them.</h2>
-          <p style="font-size:16px;color:#bfe3cf;margin:0 0 26px">Set up takes under 10 minutes.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px">
-            <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px">✓ 30-day free trial</span>
-            <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px">✓ No credit card</span>
-            <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:13px;font-weight:600;padding:7px 16px;border-radius:999px">✓ No setup fee</span>
+          <div class="problem-grid">
+            <article class="problem-card reveal">
+              <span class="card-index">01</span>
+              <h3>Leads go cold</h3>
+              <p>A client inquires after hours and books whoever replies first. Casava responds instantly, any time.</p>
+              <div class="card-result">Every inquiry gets a fast, thoughtful response.</div>
+            </article>
+            <article class="problem-card reveal">
+              <span class="card-index">02</span>
+              <h3>Admin takes over</h3>
+              <p>Quotes, invoices, payment reminders and calendar updates consume time on every booking.</p>
+              <div class="card-result">One approval moves the whole process forward.</div>
+            </article>
+            <article class="problem-card reveal">
+              <span class="card-index">03</span>
+              <h3>Details get lost</h3>
+              <p>Guest counts, allergies, addresses and timing can disappear between messages and spreadsheets.</p>
+              <div class="card-result">Casava captures each detail once and carries it through.</div>
+            </article>
           </div>
-          <a href="https://casava.ai/onboard.html" style="display:inline-block;background:#fff;color:var(--green-dark);padding:15px 36px;border-radius:999px;font-size:16px;font-weight:700;text-decoration:none" style-hover="filter:brightness(.96)">Start your free trial →</a>
+        </div>
+      </section>
+
+      <section class="section workflow-section" id="how-it-works">
+        <div class="container">
+          <div class="section-heading workflow-heading reveal">
+            <p class="eyebrow">How it works</p>
+            <h2>Six steps. Only one is yours.</h2>
+            <p>The booking runs from first request to confirmed event. Your move is one simple approval.</p>
+          </div>
+
+          <div class="workflow-tabs reveal" role="tablist" aria-label="Casava booking workflow">
+            <button class="workflow-tab is-active" role="tab" aria-selected="true" data-step="0">
+              <span>Inquiry</span><i></i>
+            </button>
+            <button class="workflow-tab" role="tab" aria-selected="false" data-step="1">
+              <span>Quote</span><i></i>
+            </button>
+            <button class="workflow-tab" role="tab" aria-selected="false" data-step="2">
+              <span>Approve</span><i></i>
+            </button>
+            <button class="workflow-tab" role="tab" aria-selected="false" data-step="3">
+              <span>Invoice</span><i></i>
+            </button>
+            <button class="workflow-tab" role="tab" aria-selected="false" data-step="4">
+              <span>Payment</span><i></i>
+            </button>
+            <button class="workflow-tab" role="tab" aria-selected="false" data-step="5">
+              <span>Calendar</span><i></i>
+            </button>
+          </div>
+
+          <div class="workflow-stage reveal" aria-live="polite">
+            <div class="workflow-copy">
+              <p class="stage-kicker" data-stage-kicker>Step 1, automatic</p>
+              <h3 data-stage-title>They tell you what they need</h3>
+              <p data-stage-copy>
+                A simple request form captures the event details on their time, at any hour of the day.
+              </p>
+              <div class="stage-detail" data-stage-detail>No missed calls. No back and forth just to get started.</div>
+            </div>
+
+            <div class="workflow-demo" data-workflow-demo aria-hidden="true">
+              <div class="demo-orbit orbit-one"></div>
+              <div class="demo-orbit orbit-two"></div>
+              <div class="demo-card demo-card-main">
+                <span class="demo-label">New catering request</span>
+                <div class="demo-person"><span>AO</span><div><strong>Amina Okafor</strong><small>Saturday dinner</small></div></div>
+                <div class="demo-rows">
+                  <div><span>Guests</span><strong>60 people</strong></div>
+                  <div><span>Service</span><strong>Buffet</strong></div>
+                  <div><span>Location</span><strong>Lagos</strong></div>
+                </div>
+                <div class="demo-status"><i></i><span>Casava is preparing a response</span></div>
+              </div>
+              <div class="demo-float demo-float-top"><span>Reply sent</span><strong>Instantly</strong></div>
+              <div class="demo-float demo-float-bottom"><span>Details captured</span><strong>Complete</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section products-section" id="products">
+        <div class="container">
+          <div class="section-heading split-heading reveal">
+            <p class="eyebrow">The Casava platform</p>
+            <h2>The team behind your catering business.</h2>
+            <p>Casava, Zara and Expo work together so your operations move forward while every decision stays yours.</p>
+          </div>
+
+          <div class="product-grid">
+            <article class="product-card product-card-main reveal">
+              <div class="product-copy">
+                <span class="product-name">Casava</span>
+                <h3>Bookings that move themselves forward.</h3>
+                <p>
+                  Casava handles inquiries, quotations, invoicing, payment tracking and scheduling, then brings
+                  you in when approval matters.
+                </p>
+                <a class="product-link" href="casava.html">Explore Casava</a>
+              </div>
+              <div class="pipeline-visual" aria-hidden="true">
+                <div class="pipeline-line"></div>
+                <div class="pipeline-item done"><i></i><span>Inquiry received</span><small>11:42 AM</small></div>
+                <div class="pipeline-item done"><i></i><span>Quote prepared</span><small>11:43 AM</small></div>
+                <div class="pipeline-item active"><i></i><span>Approved by you</span><small>11:45 AM</small></div>
+                <div class="pipeline-item"><i></i><span>Invoice sent</span><small>11:45 AM</small></div>
+                <div class="pipeline-item"><i></i><span>Event scheduled</span><small>On payment</small></div>
+              </div>
+            </article>
+
+            <article class="product-card product-card-zara reveal">
+              <div class="product-copy">
+                <span class="product-name">Zara</span>
+                <h3>Change your business settings by chatting.</h3>
+                <p>Tell Zara what you want in natural language. Review the update, confirm it, and stay in control.</p>
+                <a class="product-link" href="zara.html">Meet Zara</a>
+              </div>
+              <div class="zara-chat" aria-hidden="true">
+                <div class="zara-user">Change my deposit split to 50 / 50.</div>
+                <div class="zara-response">
+                  <img src="assets/images/brand/Favicon-32px.png" alt="" />
+                  <span>Set deposit and final payment to 50% each?</span>
+                </div>
+                <div class="zara-confirm">Yes, confirm</div>
+                <div class="zara-saved"><i></i>Saved. Deposit is now 50 / 50.</div>
+              </div>
+            </article>
+
+            <article class="product-card product-card-expo reveal">
+              <div class="product-copy">
+                <span class="product-name">Expo</span>
+                <h3>See the business behind the catering.</h3>
+                <p>Keep enquiries, quotes, bookings, payments and pending actions visible in one calm dashboard.</p>
+                <a class="product-link" href="expo.html">See Expo</a>
+              </div>
+              <div class="expo-dashboard" aria-hidden="true">
+                <div class="expo-header">
+                  <img src="assets/images/brand/Favicon-32px.png" alt="" />
+                  <span>Good morning, Chef Joy</span>
+                  <i>CJ</i>
+                </div>
+                <div class="expo-stats">
+                  <div><strong>12</strong><span>New enquiries</span></div>
+                  <div><strong>8</strong><span>Quotes sent</span></div>
+                  <div><strong>5</strong><span>Upcoming events</span></div>
+                </div>
+                <div class="expo-list">
+                  <span><i class="orange"></i><b>Tolu Adeyemi</b><small>New inquiry</small></span>
+                  <span><i class="teal"></i><b>Birthday party</b><small>Quote sent</small></span>
+                  <span><i class="yellow"></i><b>Corporate lunch</b><small>Payment received</small></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section pricing-section" id="pricing">
+        <div class="container">
+          <div class="section-heading pricing-heading reveal">
+            <p class="eyebrow">Plans and pricing</p>
+            <h2>Less admin. More bookings.</h2>
+            <p>Choose a paid plan or explore Casava first with a separate 30 day free trial.</p>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="price-card reveal">
+              <div class="price-card-head">
+                <span class="plan-name">Simmer</span>
+                <p>For food businesses getting started with catering automation.</p>
+              </div>
+              <div class="price"><strong>$97</strong><span>per month, USD</span></div>
+              <ul>
+                <li>AI inquiry replies, any time</li>
+                <li>Quotes generated automatically</li>
+                <li>Seamless invoicing</li>
+                <li>Automatic calendar scheduling</li>
+                <li>Approval from your messaging app</li>
+                <li>Zara account configuration</li>
+              </ul>
+              <a class="button button-outline" href="onboard.html?path=paid&amp;tier=simmer">Subscribe to Simmer</a>
+            </article>
+
+            <article class="price-card price-card-featured reveal">
+              <div class="popular-label">Most popular</div>
+              <div class="price-card-head">
+                <span class="plan-name">Sauté</span>
+                <p>For growing operations that want deeper control and insight.</p>
+              </div>
+              <div class="price"><strong>$199</strong><span>per month, USD</span></div>
+              <ul>
+                <li>Everything in Simmer</li>
+                <li>Zara menu and pricing configuration</li>
+                <li>Custom quote templates</li>
+                <li>WhatsApp, Telegram, SMS and email approvals</li>
+                <li>Team access</li>
+                <li>Expo business dashboard</li>
+              </ul>
+              <a class="button button-orange" href="onboard.html?path=paid&amp;tier=saute">Subscribe to Sauté</a>
+            </article>
+
+            <article class="price-card reveal">
+              <div class="price-card-head">
+                <span class="plan-name">Full Flame</span>
+                <p>For high volume operations that need full service support.</p>
+              </div>
+              <div class="price"><strong>$349</strong><span>per month, USD</span></div>
+              <ul>
+                <li>Everything in Sauté</li>
+                <li>Expo Pro advanced analytics</li>
+                <li>Your domain and your branding</li>
+                <li>Custom workflow support</li>
+                <li>Priority same day support</li>
+              </ul>
+              <a class="button button-outline" href="onboard.html?path=paid&amp;tier=full_flame">Subscribe to Full Flame</a>
+            </article>
+          </div>
+          <p class="pricing-note reveal">Not ready to subscribe? <a href="onboard.html?path=trial">Start a 30 day free trial</a>. No card required.</p>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq">
+        <div class="container faq-layout">
+          <div class="section-heading faq-heading reveal">
+            <p class="eyebrow">Questions, answered</p>
+            <h2>Everything you need to get started.</h2>
+            <p>Still curious? Send us a note at <a href="mailto:info@casava.ai">info@casava.ai</a>.</p>
+          </div>
+
+          <div class="faq-list reveal">
+            <details class="faq-item">
+              <summary>Who is Casava for?<span></span></summary>
+              <p>
+                Casava is built for independent caterers, solo operators, founder led businesses and small
+                catering teams that want to reduce routine admin without losing the personal touch.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>What happens when a customer sends an inquiry?<span></span></summary>
+              <p>
+                Casava gathers the event details, prepares the quote using your rules and sends it to the customer.
+                You receive a simple approval request before invoicing and booking continue.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Do I need to learn another app?<span></span></summary>
+              <p>
+                No. You can approve work through the communication channels you already use, including WhatsApp,
+                Telegram, SMS and email on supported plans.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>What are Zara and Expo?<span></span></summary>
+              <p>
+                Zara is your conversational assistant for changing business settings. Expo is your dashboard for
+                enquiries, bookings, payments and operational updates.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How much control do I keep?<span></span></summary>
+              <p>
+                Important decisions stay with you. Casava executes the repetitive steps, presents what needs your
+                attention and waits for approval when required.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>What is included in the free trial?<span></span></summary>
+              <p>
+                You can try Casava for 30 days with no credit card and no setup fee. Choose the plan that matches
+                your needs, then cancel anytime.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section final-cta-section">
+        <div class="container">
+          <div class="final-cta reveal">
+            <div class="final-cta-copy">
+              <img src="assets/images/brand/logo-reverse.png" alt="Casava AI" width="181" height="42" />
+              <h2>More room to create, serve and grow.</h2>
+              <p>Let Casava handle the work behind the catering while you focus on the experience in front of you.</p>
+              <div class="final-cta-actions">
+                <a class="button button-light" href="onboard.html?path=trial">Start your free trial</a>
+                <a class="button button-on-dark" href="mailto:info@casava.ai">Talk to Casava</a>
+              </div>
+              <div class="cta-points"><span>30 days free</span><span>No credit card</span><span>No setup fee</span></div>
+            </div>
+            <div class="photo-collage" aria-label="Restaurant and catering moments">
+              <figure><img src="assets/images/collage/catering-table.jpg" alt="A carefully prepared catering table" /></figure>
+              <figure><img src="assets/images/collage/restaurant-service.jpg" alt="Restaurant service in progress" /></figure>
+              <figure><img src="assets/images/collage/catered-bites.jpg" alt="A selection of catered bites prepared for an event" /></figure>
+              <figure><img src="assets/images/site/cta-event.jpg" alt="Guests enjoying a catered event" /></figure>
+              <figure><img src="assets/images/site/hero-kitchen.jpg" alt="A catering team working together in the kitchen" /></figure>
+              <figure><img src="assets/images/collage/restaurant-table.jpg" alt="A restaurant buffet prepared for service" /></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <div class="footer-brand">
+          <a href="#top" aria-label="Casava AI home"><img src="assets/images/brand/logo.png" alt="Casava AI" width="181" height="42" /></a>
+          <p>The operational partner for independent caterers.</p>
+        </div>
+        <div class="footer-column">
+          <span>Explore</span>
+          <a href="#how-it-works">How it works</a>
+          <a href="#products">Products</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div class="footer-column">
+          <span>Products</span>
+          <a href="casava.html">Casava</a>
+          <a href="zara.html">Zara</a>
+          <a href="expo.html">Expo</a>
+        </div>
+        <div class="footer-column">
+          <span>Contact</span>
+          <a href="mailto:info@casava.ai">info@casava.ai</a>
+          <a href="#faq">FAQ</a>
         </div>
       </div>
-      <div style="background-image:url('cta-event.jpg');background-size:cover;background-position:center" data-cta-photo></div>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer style="background:var(--body);padding:32px clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:18px">
-    <div style="max-width:1180px;margin:0 auto;width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
-      <a href="#top" style="font-family:'Manrope',sans-serif;font-size:19px;font-weight:900;color:#fff;text-decoration:none">casava<span style="color:#fff">.</span>a<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;transform:translateX(-50%);top:0.17em;width:0.15em;height:0.15em;border-radius:50%;background:var(--orange)"></span></span></a>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a89e8f">Products</div>
-        <a href="/casava" style="font-size:13px;color:#a89e8f;text-decoration:none" style-hover="color:#fff">Casava</a>
-        <a href="/zara" style="font-size:13px;color:#a89e8f;text-decoration:none" style-hover="color:#fff">Zara</a>
-        <a href="/expo" style="font-size:13px;color:#a89e8f;text-decoration:none" style-hover="color:#fff">Expo</a>
+      <div class="container footer-payments" aria-label="Payment integrations and accepted payment methods">
+        <div class="footer-payment-copy"><strong>Payments you can trust</strong><span>Secure integrations and familiar ways to pay.</span></div>
+        <div class="payment-marks payment-marks-footer">
+          <span><img src="https://cdn.simpleicons.org/square/3E4348" alt="" />Square</span>
+          <span><img src="https://cdn.simpleicons.org/stripe/635BFF" alt="" />Stripe</span>
+          <span><img src="https://cdn.simpleicons.org/quickbooks/2CA01C" alt="" />QuickBooks</span>
+          <span><img src="https://cdn.simpleicons.org/visa/1434CB" alt="" />Visa</span>
+          <span><img src="https://cdn.simpleicons.org/mastercard/EB001B" alt="" />Mastercard</span>
+          <span><img src="https://cdn.simpleicons.org/americanexpress/2E77BC" alt="" />Amex</span>
+          <span><img src="https://cdn.simpleicons.org/applepay/000000" alt="" />Apple Pay</span>
+        </div>
       </div>
-      <div style="display:flex;gap:24px">
-        <a href="/faq" style="font-size:13px;color:#a89e8f;text-decoration:none" style-hover="color:#fff">FAQ</a>
-        <a href="/privacy" style="font-size:13px;color:#a89e8f;text-decoration:none" style-hover="color:#fff">Privacy</a>
-        <a href="/terms" style="font-size:13px;color:#a89e8f;text-decoration:none" style-hover="color:#fff">Terms</a>
-        <a href="/cdn-cgi/l/email-protection#f891969e97b89b998b998e99d69991" style="font-size:13px;color:#a89e8f;text-decoration:none" style-hover="color:#fff"><span class="__cf_email__" data-cfemail="f29b9c949db2919381938493dc939b">[email&#160;protected]</span></a>
+      <div class="container footer-bottom">
+        <p>© 2026 Casava AI. All rights reserved.</p>
+        <p>Catering automation built for food businesses.</p>
       </div>
-    </div>
-    <div style="max-width:1180px;margin:0 auto;width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)">
-      <p style="font-size:12.5px;color:#7a7264;margin:0">© 2026 Casava · Catering automation built for food businesses</p>
-      <p style="font-size:12.5px;color:#7a7264;margin:0">Meal prep services coming soon</p>
-    </div>
-  </footer>
+    </footer>
 
-  <div id="stripe-modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1000;align-items:center;justify-content:center">
-    <div style="background:#fff;border-radius:16px;padding:32px;max-width:520px;width:90%;position:relative;max-height:90vh;overflow-y:auto">
-      <button id="stripe-modal-close" style="position:absolute;top:12px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:#666;line-height:1">✕</button>
-      <div id="stripe-checkout-container"></div>
-    </div>
-  </div>
-
-</main>
-
-</x-dc>
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180,&quot;height&quot;:900},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#F5641B&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#F5641B&quot;,&quot;#E0451C&quot;,&quot;#005231&quot;]},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
-class Component extends DCLogic {
-  renderVals() {
-    const reduce = this.props.reduceMotion ?? false;
-    return {
-      accent: this.props.accent ?? '#F5641B',
-      motion: reduce ? 'paused' : 'running',
-    };
-  }
-}
-
-</script>
-</body>
+    <script src="assets/js/site.js"></script>
+  </body>
 </html>
