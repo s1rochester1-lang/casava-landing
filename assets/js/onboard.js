@@ -34,6 +34,7 @@
     document.querySelector("#submission-note").textContent = "Onboarding is saved before checkout opens.";
     document.querySelector("#submit-label").textContent = "Submit onboarding and continue";
     document.querySelector("#full-flame-fields").hidden = tier !== "full_flame";
+    document.querySelectorAll("[data-paid-only]").forEach((item) => { item.hidden = false; });
   }
 
   function updateSlug() {

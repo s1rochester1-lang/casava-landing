@@ -99,12 +99,21 @@
           <section class="form-section" aria-labelledby="provider-heading">
             <div class="section-number">05</div><div class="section-fields">
               <div class="section-copy"><h3 id="provider-heading">Customer payment provider</h3><p>The provider customers use for catering invoices. This is separate from your Casava subscription.</p></div>
-              <fieldset class="choice-group"><legend>Provider <span>*</span></legend><div class="choice-grid"><label><input type="radio" name="paymentProvider" value="square" checked /><span>Square</span></label><label><input type="radio" name="paymentProvider" value="stripe" /><span>Stripe</span></label><label><input type="radio" name="paymentProvider" value="quickbooks" /><span>QuickBooks</span></label><label><input type="radio" name="paymentProvider" value="other" /><span>Other</span></label></div></fieldset>
+              <fieldset class="choice-group provider-choice-group"><legend>Provider <span>*</span></legend><div class="choice-grid"><label><input type="radio" name="paymentProvider" value="square" checked /><span><img src="https://cdn.simpleicons.org/square/3E4348" alt="" />Square</span></label><label><input type="radio" name="paymentProvider" value="stripe" /><span><img src="https://cdn.simpleicons.org/stripe/635BFF" alt="" />Stripe</span></label><label><input type="radio" name="paymentProvider" value="quickbooks" /><span><img src="https://cdn.simpleicons.org/quickbooks/2CA01C" alt="" />QuickBooks</span></label><label><input type="radio" name="paymentProvider" value="other" /><span><b class="other-provider-icon" aria-hidden="true">+</b>Other</span></label></div></fieldset>
               <div class="info-note"><strong>Secure connection</strong><p>You will connect this account after onboarding. Casava never sees or stores your provider password.</p></div>
               <label class="field" id="manual-provider-field" hidden>Account or location ID <span>*</span><input id="payment-provider-id" name="paymentProviderID" type="text" /></label>
             </div>
           </section>
 
+          <div class="checkout-trust" data-paid-only hidden>
+            <div><strong>Secure subscription checkout</strong><span>Cards are encrypted and processed by Stripe. Casava does not store card details.</span></div>
+            <div class="payment-marks payment-marks-form" aria-label="Accepted payment methods">
+              <span><img src="https://cdn.simpleicons.org/visa/1434CB" alt="Visa" /></span>
+              <span><img src="https://cdn.simpleicons.org/mastercard/EB001B" alt="Mastercard" /></span>
+              <span><img src="https://cdn.simpleicons.org/americanexpress/2E77BC" alt="American Express" /></span>
+              <span><img src="https://cdn.simpleicons.org/applepay/000000" alt="Apple Pay" /></span>
+            </div>
+          </div>
           <div class="submission-area"><div class="submission-copy"><strong id="submission-title">Start your 30 day free trial</strong><p id="submission-note">No credit card or payment gateway.</p></div><button class="button button-orange submit-button" id="submit-button" type="submit"><span id="submit-label">Create free trial account</span><span class="button-loader" aria-hidden="true"></span></button></div>
           <div class="form-error" id="form-error" role="alert" hidden></div>
         </form>
