@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Expo gives catering businesses a real-time view of revenue, active orders, quote value and recent bookings through a secure link." /><meta name="theme-color" content="#000c36" />
+    <meta property="og:title" content="Expo | Your catering business at a glance" /><meta property="og:description" content="Real-time catering analytics from a secure link. No login and no app to install." /><meta property="og:type" content="website" /><meta property="og:url" content="https://www.casava.ai/expo" /><link rel="canonical" href="https://www.casava.ai/expo" />
+    <title>Expo | Your catering business at a glance</title><link rel="icon" href="assets/images/brand/Favicon-32px.png" type="image/png" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" /><script>document.documentElement.classList.add("js");</script><link rel="stylesheet" href="assets/css/site.css" /><link rel="stylesheet" href="assets/css/products.css" />
+    <style>
+      /* Footer: integrations and payment methods as two labelled groups */
+      .site-footer .footer-payments { display: flex !important; flex-wrap: wrap; gap: 20px 56px; align-items: flex-start; justify-content: flex-start !important; }
+      .site-footer .pay-group { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+      .site-footer .pay-label { font: 800 11px/1 Manrope, sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+      .site-footer .pay-group .payment-marks { justify-content: flex-start !important; }
+      /* Expo hero: no background behind the phone */
+      .detail-visual { background: none !important; box-shadow: none !important; border: 0 !important; }
+      .detail-visual::before, .detail-visual::after { display: none !important; }
+      .detail-visual .expo-phone { background: none !important; box-shadow: none !important; border: 0 !important; }
+      .detail-hero::before { display: none !important; }
+      .detail-visual .expo-phone { width: 100%; max-width: 400px; height: auto; filter: none !important; margin: 0 auto; display: block; }
+      /* Header: Products dropdown */
+      .nav-dd { position: relative; display: inline-flex; align-items: center; }
+      .nav-dd-trigger { display: inline-flex !important; align-items: center; gap: 5px; }
+      .nav-dd-trigger svg { width: 10px; height: 10px; transition: transform .2s ease; }
+      .nav-dd:hover .nav-dd-trigger svg, .nav-dd.is-open .nav-dd-trigger svg { transform: rotate(180deg); }
+      .nav-dd-menu { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: 12px; z-index: 300; }
+      .nav-dd:hover .nav-dd-menu, .nav-dd:focus-within .nav-dd-menu, .nav-dd.is-open .nav-dd-menu { display: block; }
+      .nav-dd-card { background: #fff; border: 1px solid rgba(0,12,54,.12); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,12,54,.14); padding: 8px; display: flex; flex-direction: column; gap: 2px; min-width: 170px; }
+      .desktop-nav .nav-dd-card a { display: block; font: 600 14px/1.2 Manrope, sans-serif; color: #000c36; text-decoration: none; padding: 10px 12px; border-radius: 9px; }
+      .desktop-nav .nav-dd-card a::before, .desktop-nav .nav-dd-card a::after { display: none !important; }
+      .desktop-nav .nav-dd-card a:hover { background: #f7f4ee; color: #000c36; }
+      /* Expo: phone beside "Built for quick decisions" */
+      .quick-grid { position: relative; }
+      .quick-main { min-width: 0; }
+      .quick-main .detail-heading { max-width: calc(100% - 360px); }
+      .quick-visual { position: absolute; top: -250px; right: 0; width: 300px; z-index: 2; pointer-events: none; }
+      .quick-visual img { display: block; width: 100%; height: auto; }
+      @media (max-width: 1000px) { .quick-main .detail-heading { max-width: none; } .quick-visual { position: static; width: 260px; margin: 0 auto 40px; } .quick-grid { display: flex; flex-direction: column-reverse; } }
+    </style>
+  </head>
+  <body class="product-page">
+    <a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" data-header><div class="nav-shell"><a class="brand" href="index.html" aria-label="Casava AI home"><img src="assets/images/brand/logo.png" alt="Casava AI" width="171" height="40" /></a><nav class="desktop-nav" aria-label="Main navigation"><a href="index.html#how-it-works">How it works</a><div class="nav-dd"><a href="index.html#products" class="nav-dd-trigger" aria-haspopup="true" aria-expanded="false">Products<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></a><div class="nav-dd-menu"><div class="nav-dd-card"><a href="casava.html">Casava</a><a href="zara.html">Zara</a><a href="expo.html">Expo</a></div></div></div><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a></nav><div class="nav-actions"><a class="text-link desktop-only" href="mailto:info@casava.ai">Contact</a><a class="button button-small button-navy" href="onboard.html?path=trial">Start free trial</a><button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open navigation" data-menu-button><span></span><span></span></button></div></div></header><nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" data-mobile-nav><a href="index.html#how-it-works">How it works</a><a href="casava.html">Casava</a><a href="zara.html">Zara</a><a href="expo.html">Expo</a><a class="mobile-nav-cta" href="onboard.html?path=trial">Start free trial</a></nav>
+    <main id="main-content">
+      <section class="detail-hero" style="--detail-accent:var(--teal)"><div class="container detail-hero-grid"><div class="reveal"><p class="detail-kicker">Expo analytics</p><h1 class="detail-title">Your business, <span>at a glance.</span></h1><p class="detail-lede">Real-time catering analytics from a secure link. No account to set up, no login to remember and no app to install.</p><div class="detail-actions"><a class="button button-orange" href="onboard.html?path=trial">Start 30 day free trial</a><a class="button button-quiet" href="#metrics">Explore the dashboard</a></div></div><div class="detail-visual reveal"><img class="expo-phone" src="assets/images/site/expo-phone-tilt.webp" alt="Expo dashboard on a phone showing total revenue, active orders, value in queue and recent orders" /></div></div></section>
+      <section class="detail-section detail-section-dark" id="metrics"><div class="container"><header class="detail-heading reveal"><p class="eyebrow">Key metrics</p><h2>Know where your business stands in seconds.</h2><p>See what has been earned, what is active, what is waiting and what just booked.</p></header><div class="metric-grid"><article class="metric-card reveal"><b>$9.8k</b><strong>Total revenue</strong><p>Booked and paid in the current period.</p></article><article class="metric-card reveal"><b>14</b><strong>Active orders</strong><p>Confirmed events that are still to be delivered.</p></article><article class="metric-card reveal"><b>$1.7k</b><strong>Value in queue</strong><p>Quotes sent and currently awaiting approval.</p></article><article class="metric-card reveal"><b>6</b><strong>Recent bookings</strong><p>Events confirmed during the last seven days.</p></article></div></div></section>
+      <section class="detail-section"><div class="container quick-grid"><div class="quick-main"><header class="detail-heading reveal"><p class="eyebrow">Built for quick decisions</p><h2>Know where attention is needed.</h2><p>Expo translates the booking workflow into a calm operating view that works on any device.</p></header><div class="feature-stack"><article class="feature-row reveal"><div class="feature-copy"><span>Live overview</span><h3>Revenue and bookings without a spreadsheet.</h3><p>See paid value, open business and active events together, with the numbers updated as Casava moves work forward.</p></div><div class="feature-demo"><div class="mini-document"><header><span>This month</span><strong>On track</strong></header><div><span>Revenue received</span><b>$9,800</b></div><div><span>Quotes in queue</span><b>$1,700</b></div><div><span>Upcoming events</span><b>14</b></div></div></div></article><article class="feature-row reveal"><div class="feature-copy"><span>Recent activity</span><h3>From new inquiry to confirmed event.</h3><p>Review the latest movement across enquiries, quotes and payments without opening each customer record.</p></div><div class="feature-demo"><div class="detail-flow"><div class="is-current"><i>1</i><span><strong>Corporate lunch</strong><small>Payment received</small></span><b>Now</b></div><div><i>2</i><span><strong>Birthday party</strong><small>Quote sent</small></span><b>Today</b></div><div><i>3</i><span><strong>Tolu Adeyemi</strong><small>New inquiry</small></span><b>Today</b></div></div></div></article></div></div><div class="quick-visual reveal"><img src="assets/images/site/expo-phone-straight.webp" alt="Expo dashboard on a phone showing revenue by category, active orders, value in queue and recent orders" loading="lazy" /></div></div></section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <div class="footer-brand">
+          <a href="index.html" aria-label="Casava AI home"><img src="assets/images/brand/logo.png" alt="Casava AI" width="181" height="42" /></a>
+          <p>Catering automation for food businesses.</p>
+        </div>
+        <div class="footer-column">
+          <span>Explore</span>
+          <a href="index.html#how-it-works">How it works</a>
+          <a href="index.html#products">Products</a>
+          <a href="index.html#pricing">Pricing</a>
+        </div>
+        <div class="footer-column">
+          <span>Products</span>
+          <a href="casava.html">Casava</a>
+          <a href="zara.html">Zara</a>
+          <a href="expo.html">Expo</a>
+        </div>
+        <div class="footer-column">
+          <span>Contact</span>
+          <a href="mailto:info@casava.ai">info@casava.ai</a>
+          <a href="faq.html">FAQ</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+        </div>
+      </div>
+      <div class="container footer-payments" aria-label="Payment integrations">
+        <div class="pay-group">
+          <span class="pay-label">Integrates with</span>
+          <div class="payment-marks payment-marks-footer">
+            <span><img src="https://cdn.simpleicons.org/square/3E4348" alt="" />Square</span>
+            <span><img src="https://cdn.simpleicons.org/stripe/635BFF" alt="" />Stripe</span>
+            <span><img src="https://cdn.simpleicons.org/quickbooks/2CA01C" alt="" />QuickBooks</span>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>© 2026 Casava AI. All rights reserved.</p>
+        <p>Meal prep support coming soon.</p>
+      </div>
+    </footer><script src="assets/js/site.js"></script>
+  <script>
+      (function () {
+        function closeAll(except) {
+          document.querySelectorAll('.nav-dd.is-open').forEach(function (d) {
+            if (d !== except) { d.classList.remove('is-open'); d.querySelector('.nav-dd-trigger').setAttribute('aria-expanded', 'false'); }
+          });
+        }
+        document.addEventListener('click', function (e) {
+          var t = e.target.closest('.nav-dd-trigger');
+          if (!t) { closeAll(null); return; }
+          e.preventDefault(); e.stopPropagation();
+          var d = t.parentElement; closeAll(d);
+          var open = d.classList.toggle('is-open');
+          t.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }, true);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+      })();
+    </script>
+  </body>
+</html>
